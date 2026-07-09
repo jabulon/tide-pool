@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  excerpt: string;
+  category?: string;
+}
+const { title, slug, date, excerpt, category } = Astro.props;
+const formattedDate = new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<a href={`/journal/${slug}`} class="group block">
+  <div class="w-full aspect-[4/5] rounded overflow-hidden mb-6 bg-accent"></div>
+  {category && <span class="font-body text-label uppercase text-primary block mb-2">{category}</span>}
+  <h3 class="font-display text-headline-sm text-dark group-hover:text-primary transition-colors mb-2">{title}</h3>
+  <p class="text-body-md text-text-muted mb-2">{excerpt}</p>
+  <time datetime={date} class="text-caption text-text-muted">{formattedDate}</time>
+</a>

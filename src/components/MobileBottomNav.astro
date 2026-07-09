@@ -1,0 +1,32 @@
+---
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+
+const links = [
+  { href: "/sessions", label: "Sessions", icon: "waves" },
+  { href: "/journal", label: "Journal", icon: "menu_book" },
+  { href: "/about", label: "About", icon: "info" },
+  { href: "/sessions", label: "Book", icon: "calendar_today" },
+];
+---
+
+<nav
+  class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center py-3 bg-background/95 backdrop-blur-sm border-t border-border shadow-lg"
+  aria-label="Primary"
+>
+  {links.map((link) => (
+    <a
+      href={link.href}
+      aria-current={active === link.href ? "page" : undefined}
+      class:list={[
+        "flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2 rounded-lg transition-colors",
+        active === link.href ? "text-primary font-bold" : "text-text-muted",
+      ]}
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">{link.icon}</span>
+      <span class="font-body text-caption">{link.label}</span>
+    </a>
+  ))}
+</nav>

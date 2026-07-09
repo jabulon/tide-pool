@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SessionCard from "../components/SessionCard.astro";
+import SessionBookingFlow from "../components/SessionBookingFlow.tsx";
+import WavePacer from "../components/WavePacer.astro";
+import { items } from "@wix/data";
+
+const DAWN_SESSION_SLUG = "dawn-session";
+const BOOKING_APP_ID = "13d21c63-b5ec-5912-8397-c3a5ddb27a97";
+
+const reqUrl = new URL(Astro.request.url);
+const dateParam = reqUrl.searchParams.get("date") ?? undefined;
+const justBooked = reqUrl.searchParams.get("booked") === "1";
+
+let sessions: any[] = [];
+try {
+  const result = await items.query("MeditationSession").ascending("date").limit(50).find();
+  sessions = result.items.map((i: any) => i.data ?? i);
+} catch (err) {
+  console.error("[sessions] MeditationSession query failed:", err);
+}
+---
+
+<Layout
+  title="Sessions"
+  active="/sessions"
+  description="CMS-driven schedule of upcoming dawn meditation sessions at Sennen Cove, grouped by tide window, with booking via Wix Bookings."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "Dawn Session — Tide Pool Meditation",
+    startDate: sessions[0]?.date,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: "Sennen Cove clifftop shelter",
+      address: "14 Harbour Row, Sennen Cove, TR19 7BN, Cornwall, UK",
+    },
+    organizer: { "@type": "Organization", name: "Tide Pool Meditation" },
+  })} />
+
+  <section class="px-5 md:px-16 max-w-7xl mx-auto py-16 md:py-24">
+    <header class="max-w-2xl mx-auto text-center mb-16">
+      <h1 class="font-display text-display-mobile md:text-display text-primary mb-6">Join the tide</h1>
+      <p class="text-body-lg text-text-muted">
+        Dawn sessions daily — times vary with the tide. Grouped by tide window below; book directly through Wix Bookings.
+      </p>
+      {justBooked && (
+        <p class="mt-6 bg-accent text-dark rounded p-4" role="status">
+          You're booked. We'll send the meeting point and what to bring before your session.
+        </p>
+      )}
+    </header>
+
+    {sessions.length === 0 ? (
+      <p class="text-text-muted text-center">Sessions coming soon — check back shortly.</p>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+        {sessions.map((session: any) => <SessionCard {...session} />)}
+      </div>
+    )}
+
+    <div class="flex justify-center py-8">
+      <WavePacer class="w-full max-w-md h-8 text-border" />
+    </div>
+
+    <section id="book" class="max-w-3xl mx-auto border-t border-border pt-16">
+      <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark mb-4 text-center">
+        Book a Dawn Session
+      </h2>
+      <p class="text-body-md text-text-muted text-center mb-10">
+        Pick a slot below. Private sessions for one to four people can be requested via
+        <a href="/contact?session=private" class="underline">Contact &amp; Access</a>.
+      </p>
+      <SessionBookingFlow serviceSlug={DAWN_SESSION_SLUG} appId={BOOKING_APP_ID} initialDate={dateParam} client:visible />
+    </section>
+  </section>
+</Layout>

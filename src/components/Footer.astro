@@ -1,0 +1,67 @@
+---
+const navLinks = [
+  { href: "/sessions", label: "Sessions" },
+  { href: "/method", label: "The Method" },
+  { href: "/journal", label: "Journal" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact & Access" },
+];
+const socials = [
+  { label: "Instagram", handle: "@tidepoolmeditation", href: "https://instagram.com/tidepoolmeditation", icon: "photo_camera" },
+  { label: "Facebook", handle: "Tide Pool Meditation", href: "https://facebook.com/tidepoolmeditation", icon: "public" },
+  { label: "X", handle: "@tidepoolmed", href: "https://x.com/tidepoolmed", icon: "tag" },
+];
+---
+
+<footer class="bg-dark text-on-dark mt-30 mb-16 md:mb-0">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-5 md:px-16 py-16 md:py-30">
+    <div>
+      <p class="font-display text-headline-sm mb-4">Tide Pool Meditation</p>
+      <address class="font-body text-body-md not-italic opacity-80 leading-relaxed">
+        14 Harbour Row<br />
+        Sennen Cove<br />
+        TR19 7BN<br />
+        <a href="tel:+441736871204" class="hover:opacity-70">+44 1736 871 204</a><br />
+        <a href="mailto:hello@tidepoolmeditation.co.uk" class="hover:opacity-70">hello@tidepoolmeditation.co.uk</a>
+      </address>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="font-body text-label uppercase opacity-60 mb-4">Explore</h2>
+      <ul class="flex flex-col gap-3 font-body text-body-md opacity-80">
+        {navLinks.map((link) => (
+          <li><a href={link.href} class="hover:opacity-60 focus-visible:opacity-60">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-body text-label uppercase opacity-60 mb-4">Connect</h2>
+      <ul class="flex flex-col gap-3 font-body text-body-md opacity-80">
+        {socials.map((social) => (
+          <li>
+            <a href={social.href} class="inline-flex items-center gap-2 hover:opacity-60" rel="noopener" target="_blank">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{social.icon}</span>
+              {social.handle}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-body text-label uppercase opacity-60 mb-4">Legal</h2>
+      <ul class="flex flex-col gap-3 font-body text-body-md opacity-80">
+        <li><a href="/privacy-policy" class="hover:opacity-60">Privacy Policy</a></li>
+        <li><a href="/terms-of-service" class="hover:opacity-60">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 px-5 md:px-16 py-6">
+    <p class="max-w-7xl mx-auto font-body text-caption opacity-60">
+      © 2025 Tide Pool Meditation · Powered by
+      <a href="https://www.wix.com/lp-en/headless" class="underline hover:opacity-80" rel="noopener" target="_blank">Wix Headless</a>
+    </p>
+  </div>
+</footer>

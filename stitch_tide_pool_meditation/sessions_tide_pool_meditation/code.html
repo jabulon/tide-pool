@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sessions - Tide Pool Meditation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Nunito+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2f3132",
+                      "tertiary-fixed": "#ffddb7",
+                      "primary-fixed": "#c8e6ff",
+                      "secondary-fixed-dim": "#c4c7c2",
+                      "surface-bright": "#f9f9fb",
+                      "on-secondary-container": "#626561",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#444843",
+                      "surface-variant": "#e2e2e4",
+                      "tertiary-container": "#57380a",
+                      "surface-container-high": "#e8e8ea",
+                      "secondary": "#5c5f5b",
+                      "primary-container": "#16425b",
+                      "on-primary-fixed": "#001e2e",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#3c2300",
+                      "surface-container-highest": "#e2e2e4",
+                      "primary-fixed-dim": "#a3cbea",
+                      "on-surface": "#1a1c1e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#e0e3dd",
+                      "tertiary-fixed-dim": "#eebe85",
+                      "on-primary-fixed-variant": "#214b64",
+                      "surface-tint": "#3b637d",
+                      "surface-container-low": "#f3f3f6",
+                      "outline": "#72787d",
+                      "surface": "#f9f9fb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#2a1700",
+                      "inverse-primary": "#a3cbea",
+                      "on-primary-container": "#86aecb",
+                      "background": "#f9f9fb",
+                      "secondary-container": "#e0e3dd",
+                      "surface-container": "#eeeef0",
+                      "on-error": "#ffffff",
+                      "primary": "#002b41",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c2c7cd",
+                      "surface-dim": "#dadadc",
+                      "on-background": "#1a1c1e",
+                      "on-surface-variant": "#42474d",
+                      "on-secondary-fixed": "#191d19",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#cfa26b",
+                      "on-tertiary-fixed-variant": "#604012",
+                      "inverse-on-surface": "#f1f0f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "section-gap": "120px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Nunito Sans"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ],
+                      "caption": [
+                              "Nunito Sans"
+                      ],
+                      "label-md": [
+                              "Nunito Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-[#F0EDE8] text-on-surface font-body-md min-h-screen pt-24 pb-24 md:pb-0">
+<!-- TopNavBar (Web Only) -->
+<nav class="hidden md:flex fixed top-0 left-0 w-full z-50 justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto bg-surface/90 dark:bg-primary/90 backdrop-blur-md border-b border-outline-variant/30 font-body-md text-label-md uppercase tracking-widest">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed tracking-tight" href="#">Tide Pool Meditation</a>
+<div class="flex gap-8">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 hover:opacity-80 transition-opacity" href="#">Sessions</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80" href="#">The Method</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80" href="#">Journal</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80" href="#">About</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80" href="#">Contact</a>
+</div>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80" href="#">Book a session</a>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<header class="mb-section-gap text-center max-w-2xl mx-auto">
+<h1 class="font-display text-display text-primary mb-6">Join the Tide</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Reserve your space on the cliffs. Our sessions are intimate, guided by the rhythm of the ocean and the quality of the dawn light.</p>
+</header>
+<!-- Sessions Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<article class="bg-[#FAFAF7] border border-[#C8CFC9] rounded p-6 flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-[#D9DCD6] text-on-surface-variant font-label-md text-label-md px-3 py-1 rounded-full uppercase tracking-wider text-xs">Incoming Tide</span>
+<span class="text-primary font-caption text-caption flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">groups</span> 4 spots left</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Summer Solstice Dawn</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Embrace the longest day of the year with a slow, expansive meditation as the sun breaches the horizon.</p>
+</div>
+<div class="mt-auto">
+<div class="flex flex-col gap-2 mb-6 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<time datetime="2024-06-21">June 21, 2024</time>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span>Dawn: 04:45 AM</span>
+</div>
+</div>
+<button class="w-full bg-[#16425B] text-[#F0EDE8] py-3 rounded font-label-md text-label-md uppercase tracking-wider hover:bg-primary transition-colors">Book</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-[#FAFAF7] border border-[#C8CFC9] rounded p-6 flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-[#D9DCD6] text-on-surface-variant font-label-md text-label-md px-3 py-1 rounded-full uppercase tracking-wider text-xs">Outgoing Tide</span>
+<span class="text-error font-caption text-caption flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> 1 spot left</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">November Grey</h2>
+<div class="flex items-center gap-2 mb-2 text-primary font-label-md text-label-md uppercase text-xs tracking-wider">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span> Winter Session (Blankets Provided)
+                    </div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Find stillness amidst the coastal mist. A grounding practice focused on inward reflection.</p>
+</div>
+<div class="mt-auto">
+<div class="flex flex-col gap-2 mb-6 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<time datetime="2024-11-12">November 12, 2024</time>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span>Dawn: 07:15 AM</span>
+</div>
+</div>
+<button class="w-full bg-[#16425B] text-[#F0EDE8] py-3 rounded font-label-md text-label-md uppercase tracking-wider hover:bg-primary transition-colors">Book</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-[#FAFAF7] border border-[#C8CFC9] rounded p-6 flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-[#D9DCD6] text-on-surface-variant font-label-md text-label-md px-3 py-1 rounded-full uppercase tracking-wider text-xs">Slack Water</span>
+<span class="text-primary font-caption text-caption flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">groups</span> 6 spots left</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Equinox Stillness</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Balance the light and dark. A restorative session marking the turning of the seasons.</p>
+</div>
+<div class="mt-auto">
+<div class="flex flex-col gap-2 mb-6 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<time datetime="2024-09-22">September 22, 2024</time>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span>Dawn: 06:30 AM</span>
+</div>
+</div>
+<button class="w-full bg-[#16425B] text-[#F0EDE8] py-3 rounded font-label-md text-label-md uppercase tracking-wider hover:bg-primary transition-colors">Book</button>
+</div>
+</article>
+</div>
+<!-- Custom Wave Divider -->
+<div class="w-full flex justify-center py-section-gap">
+<svg class="w-full max-w-md h-8 text-[#C8CFC9]" fill="none" viewbox="0 0 400 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 16C50 16 50 4 100 4C150 4 150 28 200 28C250 28 250 4 300 4C350 4 350 16 400 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center py-3 bg-surface/95 backdrop-blur-sm border-t border-outline-variant/20 shadow-lg rounded-t-xl font-label-md text-caption">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">waves</span>
+<span>Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span>Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">info</span>
+<span>About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span>Book</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-highest text-on-primary-fixed dark:text-primary font-body-md text-body-md mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-gap w-full max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<p class="font-headline-md text-headline-md text-surface-container-lowest mb-4">Tide Pool Meditation</p>
+<p class="text-surface-variant/70 text-sm">© 2024 Tide Pool Meditation. Crafted in Sennen Cove.</p>
+</div>
+<div class="col-span-1 flex flex-col gap-2">
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">Sessions</a>
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">The Method</a>
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">Journal</a>
+</div>
+<div class="col-span-1 flex flex-col gap-2">
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">About</a>
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">Contact</a>
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">Privacy Policy</a>
+<a class="text-surface-variant/70 hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="w-full bg-primary dark:bg-inverse-surface h-2"></div>
+</footer>
+</body></html>

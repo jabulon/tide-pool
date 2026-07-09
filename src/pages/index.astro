@@ -1,0 +1,213 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SessionCard from "../components/SessionCard.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import JournalCard from "../components/JournalCard.astro";
+import WavePacer from "../components/WavePacer.astro";
+import MobileStickyBookingBar from "../components/MobileStickyBookingBar.tsx";
+import { items } from "@wix/data";
+import { posts } from "@wix/blog";
+
+let upcomingSessions: any[] = [];
+let testimonials: any[] = [];
+let recentPosts: any[] = [];
+
+try {
+  const result = await items
+    .query("MeditationSession")
+    .ascending("date")
+    .limit(2)
+    .find();
+  upcomingSessions = result.items.map((i: any) => i.data ?? i);
+} catch (err) {
+  console.error("[home] MeditationSession query failed:", err);
+}
+
+try {
+  const result = await items.query("Testimonial").limit(3).find();
+  testimonials = result.items.map((i: any) => i.data ?? i);
+} catch (err) {
+  console.error("[home] Testimonial query failed:", err);
+}
+
+try {
+  const result = await posts.queryPosts().limit(2).find();
+  recentPosts = result.items ?? [];
+} catch (err) {
+  console.error("[home] blog query failed:", err);
+}
+
+const nextSession = upcomingSessions[0];
+---
+
+<Layout title="Home" active="/">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    name: "Tide Pool Meditation",
+    description: "Guided dawn meditation on the Cornwall coast, timed to the ocean's rhythm.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "14 Harbour Row",
+      addressLocality: "Sennen Cove",
+      postalCode: "TR19 7BN",
+      addressCountry: "GB",
+    },
+    telephone: "+44 1736 871 204",
+    email: "hello@tidepoolmeditation.co.uk",
+    url: Astro.url.origin,
+    priceRange: "£",
+    foundingDate: "2019",
+    sameAs: ["https://instagram.com/tidepoolmeditation", "https://x.com/tidepoolmed"],
+  })} />
+
+  <MobileStickyBookingBar client:load />
+
+  <!-- Hero -->
+  <section data-hero class="relative h-screen min-h-[600px] w-full flex items-end overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1760787707886-788e4d154935?q=80&w=1920&auto=format&fit=crop"
+      alt="Blue-hour dawn light over a quiet coastline, waves rolling in below dark cliffs, sky shifting from deep blue to pale coral"
+      width="1920"
+      height="1281"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover hero-fade-in"
+      style="filter: saturate(0.85) contrast(1.02);"
+    />
+    <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(22,66,91,0.55), rgba(22,66,91,0.1) 55%, transparent 75%);"></div>
+
+    <!-- Breathing pacer: swells like a wave set, on the site's 6s inhale/hold/exhale cycle -->
+    <div class="hero-swell-band absolute inset-x-0 bottom-0 z-[6] h-28 md:h-44 overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 800 150" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 w-full h-full">
+        <path
+          d="M0,150 L0,90 C130,40 270,120 400,70 C530,20 670,100 800,55 L800,150 Z"
+          fill="#F0EDE8"
+          class="hero-wave-swell hero-wave-swell--back"
+        />
+        <path
+          d="M0,150 L0,110 C140,60 280,130 420,90 C560,50 680,115 800,80 L800,150 Z"
+          fill="#F0EDE8"
+          class="hero-wave-swell hero-wave-swell--front"
+        />
+      </svg>
+    </div>
+
+    <div class="relative z-10 px-5 md:px-16 max-w-7xl mx-auto w-full pb-16 md:pb-24">
+      <p class="hero-rise-in font-body text-label uppercase text-[#F0EDE8] tracking-[2px] mb-4">
+        Sennen Cove · Cornwall
+      </p>
+      <h1 class="hero-rise-in font-display text-display-mobile md:text-display text-[#F0EDE8] mb-6 max-w-2xl">
+        Breathe with the tide
+      </h1>
+      <p class="hero-rise-in hero-rise-in--subtitle font-body text-body-lg text-[#F0EDE8] max-w-[540px] mb-8 opacity-95">
+        Guided dawn meditation on the Cornwall coast, paced to the wave sets below the clifftop shelter.
+        {nextSession && (
+          <span class="block mt-2 text-body-md opacity-85">
+            Next session: {new Date(`${nextSession.date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long" })} at {nextSession.dawnTime}
+          </span>
+        )}
+      </p>
+      <a href="/sessions" class="hero-rise-in hero-rise-in--cta btn btn-on-dark inline-block w-full md:w-auto text-center" style="min-height:48px;">
+        Book a session
+      </a>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-30 px-5 md:px-16 max-w-7xl mx-auto fade-in-up">
+    <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark text-center mb-16">
+      How it works
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="text-center px-4">
+        <span class="font-display text-headline-md text-primary opacity-40 block mb-4">01</span>
+        <h3 class="font-display text-headline-sm text-dark mb-3">Check the schedule</h3>
+        <p class="text-body-md text-text-muted">Sessions are timed to the tide — check the schedule and book a dawn slot that suits you.</p>
+      </div>
+      <div class="text-center px-4">
+        <span class="font-display text-headline-md text-primary opacity-40 block mb-4">02</span>
+        <h3 class="font-display text-headline-sm text-dark mb-3">Meet at the shelter</h3>
+        <p class="text-body-md text-text-muted">Arrive fifteen minutes early at the clifftop shelter with a blanket and warm layers.</p>
+      </div>
+      <div class="text-center px-4">
+        <span class="font-display text-headline-md text-primary opacity-40 block mb-4">03</span>
+        <h3 class="font-display text-headline-sm text-dark mb-3">Follow the guide's cues</h3>
+        <p class="text-body-md text-text-muted">Your breath syncs to the wave sets as the guide talks you through the seven-second cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex justify-center py-8">
+    <WavePacer class="w-full max-w-md h-8 text-border" />
+  </div>
+
+  <!-- Upcoming sessions -->
+  <section class="py-30 px-5 md:px-16 max-w-7xl mx-auto fade-in-up">
+    <div class="flex flex-col md:flex-row justify-between items-baseline mb-12 gap-4">
+      <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark">Upcoming sessions</h2>
+      <a href="/sessions" class="font-body text-label uppercase text-primary hover:opacity-70">View full schedule →</a>
+    </div>
+    {upcomingSessions.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {upcomingSessions.map((session: any) => <SessionCard {...session} compact />)}
+      </div>
+    ) : (
+      <p class="text-text-muted">Sessions coming soon — check back shortly.</p>
+    )}
+  </section>
+
+  <!-- Wave-paced method teaser -->
+  <section class="py-30 bg-surface border-y border-border">
+    <div class="max-w-7xl mx-auto px-5 md:px-16 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark mb-6">The wave-paced method</h2>
+        <p class="text-body-lg text-text-muted mb-6">
+          Inhale as the set rolls in. Hold at the crest. Exhale as it recedes. No recording, no app —
+          the breathing pace comes from the live wave sets below the shelter.
+        </p>
+        <a href="/method" class="font-body text-label uppercase text-primary border-b border-primary pb-1 hover:opacity-70">
+          Learn the method →
+        </a>
+      </div>
+      <div class="bg-background rounded-xl p-8 flex items-center justify-center">
+        <WavePacer class="w-full h-auto text-primary" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  {testimonials.length > 0 && (
+    <section class="py-30 px-5 md:px-16 max-w-7xl mx-auto fade-in-up">
+      <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark text-center mb-16">
+        What practitioners say
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {testimonials.map((t: any) => <TestimonialCard {...t} />)}
+      </div>
+    </section>
+  )}
+
+  <!-- Journal preview -->
+  {recentPosts.length > 0 && (
+    <section class="py-30 px-5 md:px-16 max-w-7xl mx-auto fade-in-up">
+      <div class="flex flex-col md:flex-row justify-between items-baseline mb-12 gap-4">
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark">From the journal</h2>
+        <a href="/journal" class="font-body text-label uppercase text-primary hover:opacity-70">Read the journal →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {recentPosts.map((p: any) => (
+          <JournalCard title={p.title} slug={p.slug} date={p.firstPublishedDate} excerpt={p.excerpt} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Final CTA band -->
+  <section class="bg-dark text-on-dark py-24 md:py-32 px-5 md:px-16 text-center">
+    <h2 class="font-display text-headline-lg-mobile md:text-display mb-6">Book your dawn</h2>
+    <p class="text-body-lg max-w-xl mx-auto mb-10 opacity-90">
+      Bring warm layers, a blanket, and a flask of something hot. We provide cushions and, in winter, an extra blanket and ginger tea.
+    </p>
+    <a href="/sessions" class="btn btn-on-dark inline-block">Book a session</a>
+  </section>
+</Layout>

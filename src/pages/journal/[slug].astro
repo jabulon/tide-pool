@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { posts } from "@wix/blog";
+
+const { slug } = Astro.params;
+
+let post: any = null;
+try {
+  const result = await posts.queryPosts().eq("slug", slug).limit(1).find();
+  post = result.items?.[0] ?? null;
+} catch (err) {
+  console.error(`[journal/${slug}] post query failed:`, err);
+}
+
+if (!post) return Astro.redirect("/journal", 302);
+
+const formattedDate = new Date(post.firstPublishedDate).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<Layout title={post.title} active="/journal" description={post.excerpt}>
+  <article class="px-5 md:px-16 max-w-[720px] mx-auto py-16 md:py-24">
+    <a href="/journal" class="text-body-md text-text-muted hover:text-primary mb-8 inline-block">← Journal</a>
+    <time datetime={post.firstPublishedDate} class="text-label uppercase text-primary block mb-4">
+      {formattedDate}
+    </time>
+    <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark mb-8">{post.title}</h1>
+    <p class="text-body-lg text-text-muted leading-relaxed">{post.excerpt}</p>
+  </article>
+</Layout>

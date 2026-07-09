@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  date: string;
+  dawnTime: string;
+  tideState: string;
+  duration: number;
+  spotsRemaining: number;
+  seasonTag: string;
+  description: string;
+  compact?: boolean;
+}
+const { title, date, dawnTime, tideState, duration, spotsRemaining, seasonTag, description, compact = false } = Astro.props;
+
+const formattedDate = new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const isPrivate = title.startsWith("Private Session");
+---
+
+<article class="bg-surface border border-border rounded p-6 flex flex-col justify-between">
+  <div>
+    <div class="flex justify-between items-start gap-3 mb-4">
+      <span class="inline-block bg-accent text-text font-body text-caption px-3 py-1 rounded-full uppercase">
+        {tideState}
+      </span>
+      <span class="text-caption text-text-muted whitespace-nowrap">
+        {spotsRemaining} spot{spotsRemaining === 1 ? "" : "s"} left
+      </span>
+    </div>
+    <h3 class="font-display text-headline-sm text-primary mb-2">{title}</h3>
+    {seasonTag === "Winter" && (
+      <p class="text-caption uppercase text-primary mb-2">Blankets & ginger tea provided</p>
+    )}
+    {!compact && <p class="text-body-md text-text-muted mb-4">{description}</p>}
+  </div>
+  <div>
+    <div class="flex flex-col gap-1 mb-4 text-body-md text-text-muted">
+      <span>{formattedDate}</span>
+      <span>Dawn: {dawnTime} · {duration} min</span>
+    </div>
+    <a
+      href={isPrivate ? "/contact?session=private" : `/sessions?date=${date}#book`}
+      class="btn btn-secondary w-full"
+    >
+      {isPrivate ? "Request a private session" : "Book"}
+    </a>
+  </div>
+</article>

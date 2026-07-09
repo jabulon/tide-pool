@@ -1,0 +1,40 @@
+---
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+
+const links = [
+  { href: "/sessions", label: "Sessions" },
+  { href: "/method", label: "The Method" },
+  { href: "/journal", label: "Journal" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact & Access" },
+];
+---
+
+<header
+  class="hidden md:flex fixed top-0 inset-x-0 z-50 justify-between items-center px-16 py-6 max-w-7xl mx-auto bg-background/90 backdrop-blur-md border-b border-border"
+>
+  <a href="/" class="flex items-center gap-3 font-display text-headline-sm text-primary tracking-tight">
+    <img src="/logo.png" alt="" width="40" height="40" class="h-10 w-10" />
+    Tide Pool Meditation
+  </a>
+  <nav class="flex gap-6 items-center font-body text-label uppercase" aria-label="Primary">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        aria-current={active === link.href ? "page" : undefined}
+        class:list={[
+          "pb-1 transition-opacity hover:opacity-70",
+          active === link.href
+            ? "text-primary border-b-2 border-primary"
+            : "text-text-muted",
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+  <a href="/sessions" class="btn btn-primary">Book a session</a>
+</header>

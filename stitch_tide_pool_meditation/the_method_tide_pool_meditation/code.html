@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Method - Tide Pool Meditation</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Playfair Display & Nunito Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2f3132",
+                      "tertiary-fixed": "#ffddb7",
+                      "primary-fixed": "#c8e6ff",
+                      "secondary-fixed-dim": "#c4c7c2",
+                      "surface-bright": "#f9f9fb",
+                      "on-secondary-container": "#626561",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#444843",
+                      "surface-variant": "#e2e2e4",
+                      "tertiary-container": "#57380a",
+                      "surface-container-high": "#e8e8ea",
+                      "secondary": "#5c5f5b",
+                      "primary-container": "#16425b",
+                      "on-primary-fixed": "#001e2e",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#3c2300",
+                      "surface-container-highest": "#e2e2e4",
+                      "primary-fixed-dim": "#a3cbea",
+                      "on-surface": "#1a1c1e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#e0e3dd",
+                      "tertiary-fixed-dim": "#eebe85",
+                      "on-primary-fixed-variant": "#214b64",
+                      "surface-tint": "#3b637d",
+                      "surface-container-low": "#f3f3f6",
+                      "outline": "#72787d",
+                      "surface": "#f9f9fb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#2a1700",
+                      "inverse-primary": "#a3cbea",
+                      "on-primary-container": "#86aecb",
+                      "background": "#f9f9fb",
+                      "secondary-container": "#e0e3dd",
+                      "surface-container": "#eeeef0",
+                      "on-error": "#ffffff",
+                      "primary": "#002b41",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c2c7cd",
+                      "surface-dim": "#dadadc",
+                      "on-background": "#1a1c1e",
+                      "on-surface-variant": "#42474d",
+                      "on-secondary-fixed": "#191d19",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#cfa26b",
+                      "on-tertiary-fixed-variant": "#604012",
+                      "inverse-on-surface": "#f1f0f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "section-gap": "120px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Nunito Sans"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ],
+                      "caption": [
+                              "Nunito Sans"
+                      ],
+                      "label-md": [
+                              "Nunito Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        /* Base styles enforcing the "magazine-calm" aesthetic */
+        body {
+            background-color: #F0EDE8; /* Specific fallback requested in style guide if not exactly matching theme background */
+        }
+        /* Overriding theme background slightly to match the specific "tide-washed" request in text if needed, but sticking to config variables where possible */
+        .surface-card {
+            background-color: #FAFAF7;
+            border: 1px solid #C8CFC9;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Material Symbols Base */
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:block fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300" id="top-nav">
+<div class="flex justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-headline-sm text-headline-sm text-primary tracking-tight" href="#">Tide Pool Meditation</a>
+<!-- Links -->
+<div class="flex items-center gap-gutter font-body-md text-label-md uppercase tracking-widest">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">Sessions</a>
+<!-- Active Link -->
+<a class="text-primary border-b-2 border-primary pb-1 hover:opacity-80 transition-opacity active:scale-95 duration-150 ease-in-out" href="#">The Method</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">Journal</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">Contact</a>
+</div>
+<!-- Trailing Action -->
+<a class="px-6 py-3 bg-primary-container text-on-primary rounded-full font-label-md text-label-md hover:bg-primary transition-colors" href="#">Book a session</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-[100px] md:pt-[140px] pb-section-gap">
+<!-- Hero Section: Minimalist Horizon -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 flex flex-col gap-6 z-10">
+<h1 class="font-display text-display text-primary">The Rhythm of the Tide.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Discover the science of wave-paced breathing. A minimalist approach to restoring calm, inspired by the slow, deliberate motion of the Cornish coast.
+                    </p>
+</div>
+<div class="md:col-span-7 mt-12 md:mt-0">
+<div class="w-full h-[50vh] md:h-[70vh] bg-cover bg-center rounded-sm surface-card shadow-sm" data-alt="A minimalist, expansive view of the Atlantic Ocean horizon at dawn. The water is calm with gentle, slow-moving ripples catching the soft, cool morning light. The sky is a gradient of pale blues and soft greys, creating a deeply serene and expansive atmosphere. High-end, editorial travel photography style with a muted, tide-washed color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAGbvCkiIg0V8NBGhVMqyj6kT7iDqTQNZaCJmxRMgSxtGhIx42xTeD_5uq8j8kVFTSifdpU-dztII5b-daw_sWKnlVa2ICZOTCKdKnyIGgTGDiGD8TOjblbDxYp8a1g0WRZOSVpmBQfqw4Bmikb1MnEjB96p6fX3xQM2asNeskCRFAdn6YOq-uSgM1xya1lUyjGB0_lwF1nOq1hTiMNqagkH0S5OJNru2heNDK7qYVXdyT4yXmM0EI')"></div>
+</div>
+</div>
+</section>
+<!-- Wave Pacer Display Section -->
+<section class="w-full bg-surface-container-low py-section-gap mb-section-gap border-y border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center text-center gap-12">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">Follow the Wave</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Allow your breath to synchronize with the animation below. This continuous, low-amplitude sine wave is designed to gently guide your autonomic nervous system back to baseline.
+                    </p>
+</div>
+<!-- Central Pacer Animation -->
+<div class="w-full max-w-4xl h-64 md:h-96 relative flex items-center justify-center">
+<!-- STITCH_SVG_START:ANIMATION_1 class="w-full h-full opacity-80" --><div class="w-full h-full opacity-80" id="animated-svg-ANIMATION_1" style="display:block;"><svg class="w-full h-auto" fill="none" viewbox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20" fill="none" stroke="#16425B" stroke-width="2">
+<animate attributename="d" calcmode="spline" dur="6s" keysplines="0.42 0 0.58 1; 0.42 0 0.58 1" keytimes="0; 0.5; 1" repeatcount="indefinite" values="M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20;
+                     M0 50 C 100 50, 150 80, 250 80 S 400 20, 500 20 S 650 80, 800 80;
+                     M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20"></animate>
+</path>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_1 -->
+</div>
+</div>
+</section>
+<!-- The 6-Second Cycle Breakdown -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-12 text-center md:text-left">The 6-Second Cycle</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="surface-card p-8 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary-container opacity-50">01</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Inhale</h4>
+<p class="font-label-md text-label-md text-secondary tracking-widest uppercase">3 Seconds</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                        Draw air in slowly through the nose, feeling the expansion in your lower ribs. Imagine the tide quietly pulling back from the shore, gathering energy.
+                    </p>
+</div>
+<!-- Step 2 -->
+<div class="surface-card p-8 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary-container opacity-50">02</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Hold</h4>
+<p class="font-label-md text-label-md text-secondary tracking-widest uppercase">1 Second</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                        A brief pause at the peak of the breath. This is the moment of suspension before the wave breaks—a space of profound stillness and presence.
+                    </p>
+</div>
+<!-- Step 3 -->
+<div class="surface-card p-8 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary-container opacity-50">03</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Exhale</h4>
+<p class="font-label-md text-label-md text-secondary tracking-widest uppercase">2 Seconds</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                        Release the breath gently through the mouth. Let it wash over you like water returning to the sea, carrying away tension and digital fatigue.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Scientific Context (Editorial Layout) -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-5 flex flex-col gap-6 justify-center">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Ocean Resonance</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Our method isn't just poetic; it's deeply physiological. The specific 6-second rhythm is optimized for <strong>Vagus Nerve Activation</strong>. 
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        By extending the exhale and creating a rhythmic pattern that mimics the natural frequency of ocean swells, we signal to the parasympathetic nervous system that it is safe to rest. This lowers heart rate variability and reduces cortisol levels, offering a biological antidote to modern overstimulation.
+                    </p>
+</div>
+<div class="md:col-span-1"></div>
+<div class="md:col-span-6 mt-8 md:mt-0">
+<div class="w-full h-full min-h-[400px] bg-cover bg-center surface-card" data-alt="A macro, abstract photograph of water rippling over smooth, gray coastal stones. The lighting is soft and diffused, highlighting the organic textures and the fluid motion of the water. The image evokes a sense of deep calm, biological rhythm, and natural resonance. Shot in a high-end, minimalist editorial style with a muted, tide-washed palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCK7GK8B5QRatYceWiKKn4uDl9BBmTc5AcG4A3KD7LqypVKPNMHP-ruiNjaqNvQg6i7j122BsXvdc_JYw9-564EePacu-VDxVku_3HsFpLEtn03S16tONf4mZ0lM4XFZmO6Oun8fpGdfowbEZeZfmPEJ4PWREwdv9B3u8UX1rbbadEkse-Rwa4nYBohTzmCGsP065rfGU4LbtnOO8x9hd6Gndlw_Ah31nEThBgDhLtmWaV__BarM6Lk')"></div>
+</div>
+</div>
+</section>
+<!-- CTA Band -->
+<section class="w-full bg-primary py-24 px-margin-mobile md:px-margin-desktop text-center">
+<div class="max-w-3xl mx-auto flex flex-col items-center gap-8">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary">Ready to find your baseline?</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim">
+                    Experience the method in practice. Join us for a guided session as the sun rises over the horizon.
+                </p>
+<a class="mt-4 px-8 py-4 bg-surface text-primary rounded-full font-label-md text-label-md uppercase tracking-widest hover:bg-surface-variant transition-colors border border-transparent hover:border-primary-fixed-dim" href="#">
+                    Try a dawn session
+                </a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-inverse-surface dark:bg-surface-container-highest grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-gap text-on-primary-fixed dark:text-primary font-body-md text-body-md border-t-8 border-primary dark:border-inverse-surface">
+<div class="md:col-span-1 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-surface-container-lowest">Tide Pool Meditation</span>
+<p class="text-surface-variant/70 text-sm mt-4">© 2024 Tide Pool Meditation. Crafted in Sennen Cove.</p>
+</div>
+<div class="md:col-span-1 flex flex-col gap-3">
+<h4 class="font-label-md text-label-md text-tertiary-fixed font-bold uppercase tracking-widest mb-2">Explore</h4>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">Sessions</a>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">The Method</a>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">Journal</a>
+</div>
+<div class="md:col-span-1 flex flex-col gap-3">
+<h4 class="font-label-md text-label-md text-tertiary-fixed font-bold uppercase tracking-widest mb-2">Connect</h4>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">About</a>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">Contact</a>
+</div>
+<div class="md:col-span-1 flex flex-col gap-3">
+<h4 class="font-label-md text-label-md text-tertiary-fixed font-bold uppercase tracking-widest mb-2">Legal</h4>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">Privacy Policy</a>
+<a class="text-surface-variant/70 hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded-sm w-fit" href="#">Terms of Service</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile) -->
+<!-- "The Method" is not in the JSON labels, so no active state is highlighted here based on strict mapping rules -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center py-3 bg-surface/95 backdrop-blur-sm shadow-lg border-t border-outline-variant/20 rounded-t-xl pb-6">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl">waves</span>
+<span class="font-label-md text-caption">Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl">menu_book</span>
+<span class="font-label-md text-caption">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl">info</span>
+<span class="font-label-md text-caption">About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl">calendar_today</span>
+<span class="font-label-md text-caption">Book</span>
+</a>
+</nav>
+</body></html>

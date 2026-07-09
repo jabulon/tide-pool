@@ -1,0 +1,53 @@
+---
+// Shared wave-line breathing pacer: CSS @keyframes only, 6s cycle
+// (3s inhale, 1s hold, 2s exhale). No JS scroll listeners.
+// lazyActivate: render as a static facade, then activate on idle/interaction
+// (used on the Method page per the perf plan).
+interface Props {
+  class?: string;
+  lazyActivate?: boolean;
+  color?: string;
+}
+const { class: className = "", lazyActivate = false, color = "currentColor" } = Astro.props;
+const id = `wave-pacer-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  class:list={["wave-pacer", className]}
+  data-lazy-activate={lazyActivate ? "true" : undefined}
+  id={lazyActivate ? id : undefined}
+>
+  <svg viewBox="0 0 800 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={`color:${color}`} aria-hidden="true">
+    <path
+      d="M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20"
+      stroke="currentColor"
+      stroke-width="2"
+      fill="none"
+    />
+  </svg>
+</div>
+
+{lazyActivate && (
+  <script define:vars={{ id }} is:inline>
+    const el = document.getElementById(id);
+    if (el) {
+      const activate = () => {
+        el.classList.add("is-active");
+        el.querySelector("path")?.style.removeProperty("animation-play-state");
+      };
+      if ("requestIdleCallback" in window) {
+        (window).requestIdleCallback(activate, { timeout: 2000 });
+      } else {
+        window.setTimeout(activate, 1200);
+      }
+      el.addEventListener("pointerenter", activate, { once: true });
+      el.addEventListener("click", activate, { once: true });
+    }
+  </script>
+)}
+
+<style>
+  .wave-pacer[data-lazy-activate="true"] path {
+    animation-play-state: paused;
+  }
+</style>

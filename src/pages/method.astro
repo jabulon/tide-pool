@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+import WavePacer from "../components/WavePacer.astro";
+---
+
+<Layout
+  title="The Method"
+  active="/method"
+  description="Wave-paced breathing: the science behind synchronizing breath to the ocean's rhythm."
+>
+  <section class="px-5 md:px-16 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-30">
+      <div class="md:col-span-5 flex flex-col gap-6">
+        <h1 class="font-display text-display-mobile md:text-display text-primary">The rhythm of the tide</h1>
+        <p class="text-body-lg text-text-muted max-w-md">
+          Wave-paced breathing is not a recording and not an app. Inhale as the set rolls in, hold at the crest,
+          exhale as it recedes — the pace comes from the live water below the shelter.
+        </p>
+        <a href="/sessions" class="btn btn-primary self-start">Try a dawn session</a>
+      </div>
+      <div class="md:col-span-7">
+        <img
+          src="https://images.unsplash.com/photo-1558465093-a93b57a5be07?q=80&w=1400&auto=format&fit=crop"
+          alt="Rugged sea stacks and cliffs along the Cornwall coastline, waves breaking below"
+          width="1400"
+          height="933"
+          loading="lazy"
+          class="w-full h-[50vh] md:h-[60vh] object-cover rounded"
+          style="filter:saturate(0.3) contrast(1.05) brightness(0.95);"
+        />
+      </div>
+    </div>
+
+    <!-- Wave pacer display -->
+    <section class="bg-surface border-y border-border py-30 -mx-5 md:-mx-16 px-5 md:px-16 mb-30">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark mb-4">Follow the wave</h2>
+        <p class="text-body-md text-text-muted">
+          Let your breath settle into the animation below. It loads as a still line and begins once you interact
+          with the page or the browser is idle — no motion is forced on you.
+        </p>
+      </div>
+      <div class="max-w-4xl mx-auto h-48 md:h-64 flex items-center justify-center">
+        <WavePacer class="w-full h-auto text-primary" lazyActivate />
+      </div>
+    </section>
+
+    <!-- 6-second cycle breakdown -->
+    <section class="mb-30">
+      <h2 class="font-display text-headline-sm text-primary mb-12 text-center md:text-left">The six-second cycle</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface border border-border rounded p-8 flex flex-col gap-3">
+          <span class="font-display text-headline-md text-primary opacity-40">01</span>
+          <h3 class="font-display text-headline-sm text-dark">Inhale</h3>
+          <p class="text-label uppercase text-text-muted">3 seconds</p>
+          <p class="text-body-md text-text-muted mt-2">
+            Draw air in slowly through the nose as the wave set rolls in beneath the shelter.
+          </p>
+        </div>
+        <div class="bg-surface border border-border rounded p-8 flex flex-col gap-3">
+          <span class="font-display text-headline-md text-primary opacity-40">02</span>
+          <h3 class="font-display text-headline-sm text-dark">Hold</h3>
+          <p class="text-label uppercase text-text-muted">1 second</p>
+          <p class="text-body-md text-text-muted mt-2">
+            A brief pause at the crest, the same moment the wave holds before it breaks.
+          </p>
+        </div>
+        <div class="bg-surface border border-border rounded p-8 flex flex-col gap-3">
+          <span class="font-display text-headline-md text-primary opacity-40">03</span>
+          <h3 class="font-display text-headline-sm text-dark">Exhale</h3>
+          <p class="text-label uppercase text-text-muted">2 seconds</p>
+          <p class="text-body-md text-text-muted mt-2">
+            Release the breath as the water recedes — outgoing tides give the longest, easiest exhales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific context -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-30">
+      <div class="md:col-span-5 flex flex-col gap-6 justify-center">
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark">Why it works</h2>
+        <p class="text-body-lg text-text-muted">
+          The cycle is built around the textbook ideal for vagus nerve activation — extending the exhale
+          signals the parasympathetic nervous system that it's safe to rest.
+        </p>
+        <p class="text-body-md text-text-muted">
+          Watching the wave gives your diaphragm a visual cue no recording can replicate. First-timers make up
+          about half of every session — the waves set the pace, you just breathe.
+        </p>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <img
+          src="https://images.unsplash.com/photo-1753789752685-92f4778f9eac?q=80&w=1400&auto=format&fit=crop"
+          alt="Close-up texture of blue-grey ocean water rippling in a rhythmic wave pattern"
+          width="1400"
+          height="933"
+          loading="lazy"
+          class="w-full h-full min-h-[320px] object-cover rounded"
+          style="filter:saturate(0.75);"
+        />
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="bg-primary text-on-dark rounded py-20 px-5 md:px-16 text-center">
+      <h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-6">Ready to find your baseline?</h2>
+      <p class="text-body-lg max-w-xl mx-auto mb-8 opacity-90">
+        Experience the method in practice, guided by the tide.
+      </p>
+      <a href="/sessions" class="btn btn-on-dark inline-block">Try a dawn session</a>
+    </section>
+  </section>
+</Layout>

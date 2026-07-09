@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  sessionsAttended: number;
+  quote: string;
+}
+const { name, sessionsAttended, quote } = Astro.props;
+---
+
+<figure class="bg-accent p-10 md:p-12 rounded flex flex-col justify-between h-full">
+  <blockquote class="font-display text-headline-sm italic text-dark mb-6 leading-relaxed">
+    "{quote}"
+  </blockquote>
+  <figcaption class="font-body text-body-md font-semibold text-dark">
+    — {name} · {sessionsAttended} sessions
+  </figcaption>
+</figure>

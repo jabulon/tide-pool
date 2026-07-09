@@ -1,0 +1,154 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.tsx";
+import { items } from "@wix/data";
+
+const CONTACT_FORM_ID = "4aca8761-7a8c-4246-aaed-1f8076a22e62";
+
+let faqs: any[] = [];
+try {
+  const result = await items.query("FaqItem").limit(20).find();
+  faqs = result.items.map((i: any) => i.data ?? i);
+} catch (err) {
+  console.error("[contact] FaqItem query failed:", err);
+}
+---
+
+<Layout
+  title="Contact & Access"
+  active="/contact"
+  description="Meeting point directions, coastal path access notes, safety information, and contact form for Tide Pool Meditation."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${Astro.url.origin}/contact`,
+    name: "Tide Pool Meditation",
+    image: "https://images.unsplash.com/photo-1728391564668-1343f5e1ed3f",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "14 Harbour Row",
+      addressLocality: "Sennen Cove",
+      postalCode: "TR19 7BN",
+      addressCountry: "GB",
+    },
+    telephone: "+44 1736 871 204",
+    email: "hello@tidepoolmeditation.co.uk",
+    priceRange: "£",
+  })} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f: any) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  })} />
+
+  <section class="px-5 md:px-16 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="relative w-full h-[45vh] min-h-[320px] rounded overflow-hidden mb-16">
+      <img
+        src="https://images.unsplash.com/photo-1728391564668-1343f5e1ed3f?q=80&w=1600&auto=format&fit=crop"
+        alt="A dramatic cliff overlooking the Atlantic on a cloudy day, waves breaking far below"
+        width="1600"
+        height="900"
+        loading="eager"
+        class="absolute inset-0 w-full h-full object-cover"
+        style="filter:saturate(0.75);"
+      />
+      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(240,237,232,0.9), transparent 60%);"></div>
+      <div class="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+        <h1 class="font-display text-display-mobile md:text-display text-primary mb-2">Find us by the sea</h1>
+        <p class="text-body-lg text-text-muted">Sennen Cove, Cornwall.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-30">
+      <div class="md:col-span-5 flex flex-col gap-10">
+        <div>
+          <h2 class="font-display text-headline-md text-primary mb-4">Meeting point</h2>
+          <address class="not-italic text-body-md text-text mb-4">
+            14 Harbour Row<br />
+            Sennen Cove<br />
+            TR19 7BN
+          </address>
+          <p class="text-body-md text-text-muted">
+            Look for the grey slate sign beside the old coastguard station.
+          </p>
+
+          <div
+            id="map-facade"
+            role="img"
+            aria-label="Static map preview of the Sennen Cove meeting point — click to load an interactive map"
+            class="mt-6 aspect-[4/3] rounded overflow-hidden border border-border cursor-pointer relative group bg-surface"
+            style="background-image: radial-gradient(circle at 30% 40%, var(--color-accent) 0%, var(--color-surface) 60%);"
+          >
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-primary">
+              <span class="material-symbols-outlined text-5xl" aria-hidden="true">location_on</span>
+              <span class="font-body text-label uppercase">Sennen Cove, TR19 7BN</span>
+            </div>
+            <div class="absolute inset-0 bg-dark/20 group-hover:bg-dark/30 transition-colors flex items-center justify-center">
+              <span class="btn btn-on-dark">Open interactive map</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display text-headline-sm text-primary mb-4">Path access notes</h2>
+          <p class="text-body-md text-text-muted">
+            The path from the car park is about 200 metres on packed gravel with a mild incline. It is not
+            wheelchair accessible, unfortunately. We are exploring a beach-level alternative for 2026.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-border rounded p-6">
+          <h2 class="font-display text-headline-sm text-primary mb-4">Weather policy</h2>
+          <p class="text-body-md text-text-muted">
+            Light rain is fine — the shelters have a roof and three walls. If conditions are genuinely unsafe,
+            we cancel and rebook you at no cost. You will get a text by 8pm the night before.
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 md:pl-12">
+        <div class="bg-surface border border-border rounded p-8 md:p-12">
+          <h2 class="font-display text-headline-md text-primary mb-2">Get in touch</h2>
+          <p class="text-body-md text-text-muted mb-8">Have a question or ready to begin? Reach out below.</p>
+          <ContactForm formId={CONTACT_FORM_ID} client:visible />
+        </div>
+      </div>
+    </div>
+
+    {faqs.length > 0 && (
+      <section class="max-w-3xl mx-auto">
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark text-center mb-12">
+          Frequently asked
+        </h2>
+        <div class="flex flex-col divide-y divide-border">
+          {faqs.map((f: any) => (
+            <details class="py-6 group">
+              <summary class="font-display text-headline-sm text-dark cursor-pointer list-none flex justify-between items-center gap-4">
+                {f.question}
+                <span class="text-primary text-2xl group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p class="text-body-md text-text-muted mt-4">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+  </section>
+
+  <script>
+    const facade = document.getElementById("map-facade");
+    facade?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://maps.google.com/maps?q=Sennen%20Cove%2C%20Cornwall%2C%20TR19%207BN&z=15&output=embed";
+      iframe.className = "w-full h-full border-0";
+      iframe.loading = "lazy";
+      iframe.setAttribute("title", "Interactive map of Sennen Cove meeting point");
+      facade.replaceChildren(iframe);
+    }, { once: true });
+  </script>
+</Layout>

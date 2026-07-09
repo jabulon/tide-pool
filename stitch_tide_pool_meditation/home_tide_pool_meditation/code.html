@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tide Pool Meditation | Breathe with the tide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2f3132",
+                      "tertiary-fixed": "#ffddb7",
+                      "primary-fixed": "#c8e6ff",
+                      "secondary-fixed-dim": "#c4c7c2",
+                      "surface-bright": "#f9f9fb",
+                      "on-secondary-container": "#626561",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#444843",
+                      "surface-variant": "#e2e2e4",
+                      "tertiary-container": "#57380a",
+                      "surface-container-high": "#e8e8ea",
+                      "secondary": "#5c5f5b",
+                      "primary-container": "#16425b",
+                      "on-primary-fixed": "#001e2e",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#3c2300",
+                      "surface-container-highest": "#e2e2e4",
+                      "primary-fixed-dim": "#a3cbea",
+                      "on-surface": "#1a1c1e",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#e0e3dd",
+                      "tertiary-fixed-dim": "#eebe85",
+                      "on-primary-fixed-variant": "#214b64",
+                      "surface-tint": "#3b637d",
+                      "surface-container-low": "#f3f3f6",
+                      "outline": "#72787d",
+                      "surface": "#f9f9fb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#2a1700",
+                      "inverse-primary": "#a3cbea",
+                      "on-primary-container": "#86aecb",
+                      "background": "#f9f9fb",
+                      "secondary-container": "#e0e3dd",
+                      "surface-container": "#eeeef0",
+                      "on-error": "#ffffff",
+                      "primary": "#002b41",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c2c7cd",
+                      "surface-dim": "#dadadc",
+                      "on-background": "#1a1c1e",
+                      "on-surface-variant": "#42474d",
+                      "on-secondary-fixed": "#191d19",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#cfa26b",
+                      "on-tertiary-fixed-variant": "#604012",
+                      "inverse-on-surface": "#f1f0f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "section-gap": "120px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Nunito Sans"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ],
+                      "caption": [
+                              "Nunito Sans"
+                      ],
+                      "label-md": [
+                              "Nunito Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+      </style>
+</head>
+<body class="bg-[#F0EDE8] text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto bg-surface/90 dark:bg-primary/90 backdrop-blur-md border-b border-outline-variant/30 hidden md:flex">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed tracking-tight">
+            Tide Pool Meditation
+        </div>
+<nav class="flex gap-gutter items-center font-body-md text-label-md uppercase tracking-widest">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 active" href="#">Sessions</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80 transition-opacity" href="#">The Method</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80 transition-opacity" href="#">Journal</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80 transition-opacity" href="#">About</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors hover:opacity-80 transition-opacity" href="#">Contact</a>
+</nav>
+<button class="bg-[#16425B] text-[#F0EDE8] px-6 py-3 rounded hover:opacity-90 transition-opacity font-label-md text-label-md uppercase tracking-widest hidden lg:block">
+            Book a session
+        </button>
+</header>
+<!-- BottomNavBar Mobile -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center py-3 bg-surface/95 backdrop-blur-sm bg-surface dark:bg-inverse-surface border-t border-outline-variant/20 shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:bg-surface-container-low p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">waves</span>
+<span class="font-label-md text-caption">Sessions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-label-md text-caption">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">info</span>
+<span class="font-label-md text-caption">About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:bg-surface-container-low p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label-md text-caption">Book</span>
+</a>
+</nav>
+<main class="pb-24 md:pb-0">
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[600px] w-full flex items-center justify-center overflow-hidden bg-inverse-surface">
+<div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-80" data-alt="A breathtaking, expansive wide-angle photograph of the rugged Cornwall coastline at Sennen Cove during dawn. The soft, misty morning light casts muted, organic tones of pale blues, soft greys, and washed-out warm golds across the craggy clifftops and the deep, dark Atlantic ocean below. The aesthetic is extremely serene, premium, and 'magazine-calm', prioritizing vast negative space in the sky to evoke a sense of quiet meditation. A subtle, natural sea mist softens the horizon line." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAdl_rbpuQ7ZB6Xt0C_nX9elEU11DU_72vZXNIYpJmKtbRsAzrlpU7gSYhrHotUSojOCMMvvYuTq2x9OqKF0s-x0GVkkWbDQOrzSy5xdPgnM6pEoFgQU2LWgSx-qL5SDB_OSad6CCcqkPM_NpKLsVF6GBKcezXIjdn_9qbq7Idq7Ivu84iuDOJx3V7gnNvdfggzAINLRQu2X5D9rzB00szrPSmNioNY7xI_gtMpW1aEeUh7ZYiYymS')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#F0EDE8]/90"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-20">
+<h1 class="font-display text-display md:text-display text-[#16425B] mb-6 drop-shadow-sm">Breathe with the tide</h1>
+<p class="font-body-lg text-body-lg text-[#16425B] max-w-2xl mx-auto mb-10 opacity-90">Synchronize your breath to the rhythm of the Atlantic at our dawn clifftop sessions.</p>
+<button class="bg-[#16425B] text-[#F0EDE8] px-8 py-4 rounded hover:opacity-90 transition-opacity font-label-md text-label-md uppercase tracking-widest shadow-sm">
+                    Book a session
+                </button>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#0F2A38] mb-4">The Process</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="flex flex-col items-center text-center px-4">
+<span class="font-headline-md text-headline-md text-primary mb-4 opacity-50">01</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] mb-3">Book</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Reserve your spot on the clifftop. Sessions are strictly limited to ensure a quiet, intimate experience aligned with the morning tide.</p>
+</div>
+<div class="flex flex-col items-center text-center px-4">
+<span class="font-headline-md text-headline-md text-primary mb-4 opacity-50">02</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] mb-3">Meet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Gather at the Sennen Cove lookout just before first light. We provide warm layers and a curated space facing the expansive horizon.</p>
+</div>
+<div class="flex flex-col items-center text-center px-4">
+<span class="font-headline-md text-headline-md text-primary mb-4 opacity-50">03</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] mb-3">Sync</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Guided by our experienced facilitators, you will learn to match your inhalations and exhalations to the literal sound and rhythm of the breaking waves below.</p>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-[#C8CFC9] max-w-container-max mx-auto my-8 opacity-50"></div>
+<!-- Upcoming Sessions -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-12">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#0F2A38]">Upcoming Sessions</h2>
+<a class="font-label-md text-label-md text-primary uppercase tracking-widest hover:opacity-70 mt-4 md:mt-0 inline-flex items-center gap-2" href="#">View Full Calendar <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Session Card 1 -->
+<div class="bg-[#FAFAF7] border border-[#C8CFC9] rounded-lg p-8 flex flex-col md:flex-row gap-8 hover:border-primary transition-colors cursor-pointer group">
+<div class="w-full md:w-1/3 aspect-[4/3] md:aspect-auto md:h-full relative overflow-hidden rounded">
+<img class="object-cover w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700" data-alt="A serene, minimalist photograph of a calm, golden sunrise over the ocean. The light is warm and inviting, casting long, soft shadows. The water is gently rippling. The aesthetic is clean, premium, and organic, utilizing a muted color palette of soft peaches, pale blues, and warm greys, perfect for a high-end wellness brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_f7kMzurOn4gl_xwsq2ewORcdkI0Okk8KzT29Lb1E4sCDInj66ngCS1HRDLg6SD8FZ06IGDV-O4AL9vCBf61u-rWUvSc06DqNvHjZ85rxi-sT24BAPwPUaTIaqtWR2Ka-3w6QDR17weGHCEm0YfK9dxDnYNa-W5LpG0nr1KIoi3Sm_z4Eb5H2DluU-G4Qil0kl8fDR8VujqLS51ZpRyqixMDpi-2aSl6IhTU1UbY1C7lT6x-KnMPB"/>
+</div>
+<div class="w-full md:w-2/3 flex flex-col justify-center">
+<div class="inline-block bg-[#D9DCD6] text-[#0F2A38] font-label-md text-caption px-3 py-1 rounded-full uppercase tracking-wider mb-4 self-start">Incoming Tide</div>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] mb-2">Summer Solstice Dawn</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">June 21st • 04:30 AM • Sennen Cove</p>
+<button class="border border-primary text-primary px-6 py-2 rounded hover:bg-primary hover:text-white transition-colors font-label-md text-label-md uppercase tracking-widest self-start">
+                            Reserve
+                        </button>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="bg-[#FAFAF7] border border-[#C8CFC9] rounded-lg p-8 flex flex-col md:flex-row gap-8 hover:border-primary transition-colors cursor-pointer group">
+<div class="w-full md:w-1/3 aspect-[4/3] md:aspect-auto md:h-full relative overflow-hidden rounded">
+<img class="object-cover w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700" data-alt="A moody, atmospheric photograph of the ocean on a crisp, overcast November morning. The sea is a deep, muted slate grey, with soft whitecaps. The lighting is diffused and even, creating a calm, introspective mood. The composition is minimal and editorial, focusing on the texture of the water and the quiet power of the Atlantic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdmixFKYXKkR4jTGu3Mg0_p6ViK-MThYF8MIjzoVx_FeuRB1z_BB_TA9E5jJ8uYc9Aczk5bxeyo6WHaM4_KoJ9vTnpAUMQlw-LynG8mejmFotH4AOGhz_GvzTLfPeQroxmMujLaJu5ifh9TmVuyJr0BKcQm3Qmnqwn_5Q0fNgJzTMxKIw_cGZFCqQZ6VOXJmBCCB9GEKWqfjgcVVRqtpFTK6kJ-PysC8NOKYBAfZw8YmmdrBTkHvau"/>
+</div>
+<div class="w-full md:w-2/3 flex flex-col justify-center">
+<div class="inline-block bg-[#D9DCD6] text-[#0F2A38] font-label-md text-caption px-3 py-1 rounded-full uppercase tracking-wider mb-4 self-start">Outgoing Tide</div>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] mb-2">November Grey</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Nov 12th • 07:15 AM • Sennen Lookout</p>
+<button class="border border-primary text-primary px-6 py-2 rounded hover:bg-primary hover:text-white transition-colors font-label-md text-label-md uppercase tracking-widest self-start">
+                            Reserve
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- The Wave-Paced Method Teaser -->
+<section class="py-section-gap bg-[#FAFAF7] border-y border-[#C8CFC9]">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#0F2A38] mb-6">The Wave-Paced Method</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Our proprietary technique isn't just about breathing deeply; it's about surrendering to a rhythm larger than yourself. By actively listening to the acoustic signature of the surf, we guide your respiratory rate to mirror the 6-10 second cycle of Atlantic swells.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">This synchronization rapidly activates the parasympathetic nervous system, inducing a profound state of 'magazine-calm' clarity that lingers long after you leave the clifftop.</p>
+<a class="font-label-md text-label-md text-primary uppercase tracking-widest border-b border-primary pb-1 inline-flex items-center gap-2 hover:opacity-70 transition-opacity" href="#">Discover the science <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="relative w-full aspect-square md:aspect-video rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center p-8">
+<!-- STITCH_SVG_START:ANIMATION_1 class="w-full h-full opacity-80 text-primary" --><div class="w-full h-full opacity-80 text-primary" id="animated-svg-ANIMATION_1" style="display:block;"><svg class="w-full h-auto" fill="none" viewbox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20" fill="none" stroke="#16425B" stroke-width="2">
+<animate attributename="d" calcmode="spline" dur="6s" keysplines="0.42 0 0.58 1; 0.42 0 0.58 1" keytimes="0; 0.5; 1" repeatcount="indefinite" values="M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20;
+                     M0 50 C 100 50, 150 80, 250 80 S 400 20, 500 20 S 650 80, 800 80;
+                     M0 50 C 100 50, 150 20, 250 20 S 400 80, 500 80 S 650 20, 800 20"></animate>
+</path>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_1 -->
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#0F2A38] mb-4">Quiet Moments</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-[#D9DCD6] p-12 rounded-lg flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl text-primary/30 mb-6">format_quote</span>
+<blockquote class="font-headline-sm text-headline-sm italic text-[#0F2A38] mb-8 leading-relaxed">"It feels like returning to a baseline I forgot I had. The sound of the ocean completely overrides the mental noise I usually wake up with. It is, quite simply, restorative."</blockquote>
+<cite class="font-body-md text-body-md font-semibold text-[#0F2A38] not-italic">— Claire T., London</cite>
+</div>
+<div class="bg-[#D9DCD6] p-12 rounded-lg flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl text-primary/30 mb-6">format_quote</span>
+<blockquote class="font-headline-sm text-headline-sm italic text-[#0F2A38] mb-8 leading-relaxed">"The structured environment up on the cliffs is perfect. It's rugged but comfortable. Synchronizing my breath with the actual waves crashing below was a visceral, grounding experience."</blockquote>
+<cite class="font-body-md text-body-md font-semibold text-[#0F2A38] not-italic">— Rob M., Bristol</cite>
+</div>
+</div>
+</section>
+<!-- Journal Preview -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-12">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-[#0F2A38]">From the Journal</h2>
+<a class="font-label-md text-label-md text-primary uppercase tracking-widest hover:opacity-70 mt-4 md:mt-0 inline-flex items-center gap-2" href="#">Read Journal <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a class="group block" href="#">
+<div class="w-full aspect-[4/5] rounded overflow-hidden mb-6 relative bg-surface-container-low">
+<img class="object-cover w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700" data-alt="A close-up, highly detailed photograph of wet sand on a beach as the tide recedes, leaving intricate, branching patterns that look like delicate lungs or veins. The lighting is soft, natural, and overcast, creating a muted, earthy color palette of greys, browns, and subtle silvery highlights. The texture is organic and serene, fitting a high-end editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo9a73jrSMrY296cOD86MF5sxxVNiu_Zff9kjCd38cmamfm_eGSUGa2UNV6qTYvPUO2u2BvSwLEIt9V0bg17clg6cswFCMkYVUBSUFTjhND8EIgFzP8qhF-euS-SqWoeA4a4qzxCVFDae1aW54FMuQ6IV7xBFqA2ph20UKIaCjGePnUpm4xNjiT2jP_Hc7AUBvF9dw-ShUBEzv2WaUWwLYiGMMpHCmkq44oGRy2ofxRL7mkMKpjKKv"/>
+</div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-2">Practice</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] group-hover:text-primary transition-colors">Why outgoing tides make better exhales</h3>
+</a>
+<a class="group block hidden md:block" href="#">
+<div class="w-full aspect-[4/5] rounded overflow-hidden mb-6 relative bg-surface-container-low">
+<img class="object-cover w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist photograph of a single, smooth piece of sea glass resting gently on a rugged, dark grey slate rock. The sea glass is a translucent, pale aqua blue, catching a soft glint of morning light. The background is a deeply blurred, muted grey-blue of the distant ocean. The composition is off-center, emphasizing negative space and a tranquil, premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEOX1mMSgfmRmyMk4K2WFFhNwwKdvXY_hC5ERrFVEaYGY9BLOFxoI8rVDhvzxmVHctvEUaP1N5iVmNPoPkd2DzGZRW3gihSlRgXXx0Shfn5GeghB3e20zUDGKRTyGV5SMDcHxGkTPJ8m_rCi2CBO3CAgf3AuXsDKn0-uCLilUVB7wor_FfdKLZQfyB0IlaJmrs70TxvQQLs1gd4H_z-xKasmWOp17Ah8xbhZVxS9YRTfXo3BPEs6Kl"/>
+</div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-2">Philosophy</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] group-hover:text-primary transition-colors">Finding stillness in the churn</h3>
+</a>
+<a class="group block hidden md:block" href="#">
+<div class="w-full aspect-[4/5] rounded overflow-hidden mb-6 relative bg-surface-container-low">
+<img class="object-cover w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700" data-alt="A wide, atmospheric shot of thick morning mist rolling over the craggy clifftops of Cornwall. The landscape is barely visible, reduced to soft silhouettes of dark, muted green gorse and grey stone against the thick, luminous white fog. The mood is deeply quiet, mysterious, and introspective, perfectly suited for a luxury wellness brand focused on mental clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZKzLvCHJUlS4TsE7Xu0k7KB_JZ-zaS75edbWB1OipryNA0vL68nKqSSEmvYJgowWkv2rF6GoxPqGy76DBsPzJpRt8HwZk09cowET44qYO1oIG4TXygbX6YLrw8fybfH-sBTkEsA29gPtcjn47_v5sgZKcz1B2JIBv6DCxo0cVM8zbnwtp8SCwZ8eJ9kkkJmwgb3GrXlw_fhi6wFg3v3nu4KOjk5aec6dG8T5IqiKuLiKW7SLGKsbc"/>
+</div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-2">Location</span>
+<h3 class="font-headline-sm text-headline-sm text-[#0F2A38] group-hover:text-primary transition-colors">The acoustics of Sennen Cove</h3>
+</a>
+</div>
+</section>
+<!-- Final CTA Band -->
+<section class="bg-[#0F2A38] text-[#F0EDE8] py-32 px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-display text-display md:text-display mb-8">Book your dawn</h2>
+<p class="font-body-lg text-body-lg text-surface-variant max-w-xl mx-auto mb-10 opacity-90">Join us on the cliff edge. Reconnect with a slower rhythm.</p>
+<button class="bg-[#F0EDE8] text-[#0F2A38] px-8 py-4 rounded hover:bg-[#FAFAF7] transition-colors font-label-md text-label-md uppercase tracking-widest">
+                View Availability
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-highest text-on-primary-fixed dark:text-primary py-section-gap px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter w-full">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md text-surface-container-lowest mb-4">Tide Pool Meditation</div>
+<p class="font-body-md text-body-md opacity-70 mb-6">© 2024 Tide Pool Meditation. Crafted in Sennen Cove.</p>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest mb-4 opacity-50">Explore</h4>
+<ul class="space-y-3 font-body-md text-body-md text-surface-variant/70">
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">Sessions</a></li>
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">The Method</a></li>
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">Journal</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest mb-4 opacity-50">Connect</h4>
+<ul class="space-y-3 font-body-md text-body-md text-surface-variant/70">
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">About</a></li>
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md uppercase tracking-widest mb-4 opacity-50">Legal</h4>
+<ul class="space-y-3 font-body-md text-body-md text-surface-variant/70">
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-surface-variant hover:text-primary-fixed-dim transition-colors focus:ring-1 focus:ring-primary-fixed outline-none rounded" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</footer>
+</body></html>

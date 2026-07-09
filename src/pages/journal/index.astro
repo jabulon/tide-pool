@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import JournalCard from "../../components/JournalCard.astro";
+import { posts } from "@wix/blog";
+
+let allPosts: any[] = [];
+try {
+  const result = await posts.queryPosts().limit(20).find();
+  allPosts = result.items ?? [];
+} catch (err) {
+  console.error("[journal] posts query failed:", err);
+}
+
+const categoryFor = (post: any): string => {
+  const text = `${post.title} ${post.excerpt}`.toLowerCase();
+  if (text.includes("practitioner") || text.includes("tide table")) return "Guides";
+  if (text.includes("wear") || text.includes("bring")) return "Guides";
+  if (text.includes("heart rate") || text.includes("exhale")) return "Practice notes";
+  return "Guest reflections";
+};
+---
+
+<Layout
+  title="Journal"
+  active="/journal"
+  description="Practice notes, seasonal tide conditions, and practitioner stories from Tide Pool Meditation."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Tide Pool Meditation Journal",
+    url: `${Astro.url.origin}/journal`,
+  })} />
+
+  <section class="px-5 md:px-16 max-w-7xl mx-auto py-16 md:py-24">
+    <header class="max-w-2xl mx-auto text-center mb-16">
+      <h1 class="font-display text-display-mobile md:text-display text-primary mb-6">Journal</h1>
+      <p class="text-body-lg text-text-muted">
+        Practice notes, seasonal tide shifts, and reflections from practitioners who show up before sunrise.
+      </p>
+    </header>
+
+    {allPosts.length === 0 ? (
+      <p class="text-text-muted text-center">Posts coming soon.</p>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {allPosts.map((post: any) => (
+          <JournalCard
+            title={post.title}
+            slug={post.slug}
+            date={post.firstPublishedDate}
+            excerpt={post.excerpt}
+            category={categoryFor(post)}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</Layout>
